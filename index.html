@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hydro Habit — Water Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Healthy habits made simple</span>
+        <h1>Hydro Habit</h1>
+        <p class="hero-text">Track your daily water intake with a motivating routine, milestone rewards, and clean visuals for a more professional experience.</p>
+      </div>
+      <div class="hero-card">
+        <p>Today’s goal</p>
+        <strong id="heroGoal">8 glasses</strong>
+        <p class="glass-note">1 glass = 250 ml</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="summary-grid">
+        <article class="stat-card">
+          <h2>Daily progress</h2>
+          <p id="count">0 / 8 glasses</p>
+          <div class="progress-stats">
+            <div class="progress-track">
+              <div id="water"></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <h2>Daily score</h2>
+          <p id="xp">XP 0</p>
+          <p id="coins">Coins 0</p>
+          <p id="streak">Streak 0</p>
+        </article>
+
+        <article class="stat-card mood-card">
+          <h2>Mood</h2>
+          <div class="pet-frame"><span id="pet">😢</span></div>
+          <p id="level">Level: Beginner</p>
+        </article>
+      </section>
+
+      <section class="action-panel">
+        <div class="info-card">
+          <h2>Hydration tip</h2>
+          <p id="tip">Start your day by drinking a full glass to feel refreshed and focused.</p>
+        </div>
+
+        <div class="button-group">
+          <button id="drinkBtn">Drink water</button>
+          <button id="unlockBtn">Unlock theme (50 coins)</button>
+          <button id="resetBtn" class="secondary">Reset day</button>
+        </div>
+      </section>
+
+      <section class="hydration-panel">
+        <div class="stat-card hydration-card">
+          <h2>Personal hydration goal</h2>
+          <p class="glass-note">Enter your weight and activity level to get a custom daily target.</p>
+          <div class="hydration-form">
+            <label>
+              Body weight (kg)
+              <input id="weightInput" type="number" min="20" step="1" placeholder="70">
+            </label>
+            <label>
+              Activity level
+              <select id="activitySelect">
+                <option value="low">Low (desk work)</option>
+                <option value="moderate" selected>Moderate (active)</option>
+                <option value="high">High (exercise)</option>
+              </select>
+            </label>
+            <button id="calcBtn" class="secondary">Calculate goal</button>
+          </div>
+          <div class="recommendation">
+            <p id="recommendation">Your daily target is set to 8 glasses (2.0 L).</p>
+            <p id="recommendedGoal" class="recommendation-strong">8 glasses • 2.0 L</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="goals-panel">
+        <h2>Milestones</h2>
+        <ul class="goal-list">
+          <li>First glass: <strong id="badge">—</strong></li>
+          <li>Halfway there: <strong>4 glasses</strong></li>
+          <li>Champion: <strong>8 glasses</strong></li>
+        </ul>
+      </section>
+
+      <section class="log-panel">
+        <h2>Daily log</h2>
+        <ul id="log" class="drink-log">
+          <li class="empty">No drinks logged yet. Tap “Drink water” to start.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

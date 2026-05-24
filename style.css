@@ -1,0 +1,330 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: light;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: linear-gradient(180deg, #eff7ff 0%, #f4fbff 60%, #ffffff 100%);
+  color: #102a43;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.page-shell {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #2563eb;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  line-height: 1.05;
+}
+
+.hero-text {
+  max-width: 34rem;
+  margin-top: 16px;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #334e68;
+}
+
+.hero-card {
+  background: #ffffff;
+  border: 1px solid rgba(16, 42, 67, 0.08);
+  border-radius: 24px;
+  padding: 28px 24px;
+  box-shadow: 0 24px 60px rgba(16, 42, 67, 0.08);
+  text-align: left;
+}
+
+.hero-card p {
+  margin: 0 0 10px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.hero-card strong {
+  display: block;
+  font-size: 2.2rem;
+  color: #0f172a;
+}
+
+.container {
+  display: grid;
+  gap: 24px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.stat-card,
+.info-card,
+.goals-panel,
+.log-panel {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(16, 42, 67, 0.08);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 18px 32px rgba(16, 42, 67, 0.08);
+}
+
+.stat-card h2,
+.info-card h2,
+.goals-panel h2,
+.log-panel h2 {
+  margin: 0 0 16px;
+  font-size: 1.15rem;
+}
+
+.stat-card p {
+  margin: 0.5rem 0;
+  color: #334e68;
+  font-size: 1rem;
+}
+
+.progress-stats {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 300px;
+}
+
+.progress-track {
+  position: relative;
+  width: 138px;
+  height: 300px;
+  border-radius: 32px;
+  border: 1px solid rgba(99, 102, 241, 0.24);
+  overflow: hidden;
+  background: linear-gradient(180deg, #f8fbff 0%, #e5f3ff 100%);
+}
+
+#water {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, #3b82f6, #93c5fd);
+  transition: height 0.7s ease;
+}
+
+.mood-card .pet-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 138px;
+  margin: 16px 0;
+  background: #f1f9ff;
+  border-radius: 24px;
+}
+
+.pet-frame span {
+  font-size: 4rem;
+}
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 16px 22px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px rgba(15, 23, 42, 0.12);
+}
+
+#drinkBtn,
+#unlockBtn {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+#resetBtn.secondary {
+  background: #f8fafc;
+  color: #334e68;
+  border: 1px solid rgba(16, 42, 67, 0.12);
+}
+
+.info-card p {
+  margin: 0;
+  color: #334e68;
+  line-height: 1.7;
+}
+
+.goals-panel ul,
+.log-panel ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.goal-list li,
+.drink-log li {
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(16, 42, 67, 0.06);
+  color: #334e68;
+}
+
+.goal-list li:last-child,
+.drink-log li:last-child {
+  border-bottom: none;
+}
+
+.goal-list strong {
+  color: #0f172a;
+}
+
+.drink-log li.empty {
+  color: #64748b;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hydration-panel {
+  display: grid;
+}
+
+.hydration-card .hydration-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.hydration-card label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+  color: #334e68;
+}
+
+.hydration-card input,
+.hydration-card select {
+  width: 100%;
+  border: 1px solid rgba(16, 42, 67, 0.15);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 1rem;
+  background: #f8fbff;
+  color: #102a43;
+}
+
+.recommendation {
+  margin-top: 22px;
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.15);
+}
+
+.recommendation p {
+  margin: 0;
+  color: #1e3a8a;
+}
+
+.recommendation-strong {
+  margin-top: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.glass-note {
+  margin: 10px 0 0;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding: 18px;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+body.premium-theme {
+  background: linear-gradient(180deg, #0f172a 0%, #1e3a8a 100%);
+  color: #f8fafc;
+}
+
+body.premium-theme .page-shell,
+body.premium-theme .stat-card,
+body.premium-theme .info-card,
+body.premium-theme .goals-panel,
+body.premium-theme .log-panel,
+body.premium-theme .hero-card {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+body.premium-theme .hero-text,
+body.premium-theme .stat-card p,
+body.premium-theme .info-card p,
+body.premium-theme .goal-list li,
+body.premium-theme .drink-log li {
+  color: #dbeafe;
+}
+
+body.premium-theme .hero-card p,
+body.premium-theme #drinkBtn,
+body.premium-theme #unlockBtn {
+  color: #fff;
+}
+
+body.premium-theme #drinkBtn,
+body.premium-theme #unlockBtn {
+  background: #2563eb;
+}
+
+body.premium-theme #resetBtn.secondary {
+  background: rgba(255,255,255,0.08);
+  color: #cbd5e1;
+}
